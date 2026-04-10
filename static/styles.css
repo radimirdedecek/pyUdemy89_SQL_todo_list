@@ -1,0 +1,150 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f5f7;
+    margin: 20px;
+}
+
+/* This aligns your columns horizontally */
+.board {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.column {
+    background-color: #ebecf0;
+    border-radius: 8px;
+    width: 280px;
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    flex-shrink: 0; /* Prevents columns from squishing */
+}
+
+.task-card {
+    background-color: white;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+/* Update the existing task-card span rule to allow truncation */
+.task-card span {
+    flex-grow: 1;
+    margin: 0 10px;
+    min-width: 0; /* CRITICAL: Allows flex items to shrink below their content size */
+}
+
+/* Specific styling for the task text */
+.task-text {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* This adds the "..." */
+    width: 100%; /* Take up all available space in the flex container */
+    cursor: pointer;
+}
+
+.handle {
+    cursor: grab;
+    color: #6b778c;
+    padding: 5px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+input[type="text"] {
+    width: 100%;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.edit-input {
+    font-size: inherit;
+    font-family: inherit;
+    border: 1px solid #007bff;
+    padding: 1px 1px;
+    width: 80%;
+    border-radius: 3px;
+    outline: none;
+}
+
+/* Style for the multi-line editor */
+.edit-textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 5px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    resize: vertical; /* Allows user to pull it down */
+    min-height: 150px;
+    min-width: 250px;
+    box-sizing: border-box;
+}
+
+.main-header {
+    display: flex;
+    align-items: center; /* Vertically centers the input with the text */
+    gap: 30px;           /* Space between title and input */
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    margin: 0;           /* Remove default margins to keep alignment clean */
+}
+
+.add-column-top input {
+    padding: 10px 15px;
+    border: 2px dashed #ccc; /* Dashed border makes it look like a "placeholder" area */
+    border-radius: 8px;
+    background: transparent;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.add-column-top input:focus {
+    border-color: #007bff;
+    background: white;
+    border-style: solid;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between; /* Pushes name to left and trash to right */
+    align-items: center;            /* Aligns them perfectly on the horizontal center line */
+    margin-bottom: 10px;            /* Adds space between header and tasks */
+}
+
+.column-header h3 {
+    margin: 0;                      /* Removes default margin that might push the icon down */
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.delete-list-btn {
+    text-decoration: none;
+    font-size: 16px;
+    opacity: 0.6;                   /* Makes it look slightly faded until hovered */
+    transition: opacity 0.2s;
+}
+
+.delete-list-btn:hover {
+    opacity: 1;                     /* Fully visible when you want to click it */
+}
